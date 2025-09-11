@@ -4,6 +4,9 @@ from tkinter import messagebox
 
 from PIL import Image, ImageTk
 
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+import matplotlib.pyplot as plt
+from matplotlib.figure import Figure
 
 ##############    Cores    ##############
 
@@ -82,9 +85,6 @@ def Totais():
     l_orcamento.place(x=10, y=80)
 
 
-
-
-
     # Despesas Totais
     l_total_despesa = Label(frame_esquerda, text='Despesas Totais', anchor=E, font=('Verdana 10'), bg=co9, fg=co0)
     l_total_despesa.place(x=10, y=120)
@@ -95,10 +95,6 @@ def Totais():
     l_despesa.place(x=10, y=150)
 
 
-
-
-
-
     # Restante Total
     l_total_restante = Label(frame_esquerda, text='Total Restante', anchor=E, font=('Verdana 10'), bg=co9, fg=co0)
     l_total_restante.place(x=10, y=190)
@@ -107,12 +103,41 @@ def Totais():
 
     l_restante = Label(frame_esquerda, text='${:,.2f}'.format(valor_restante),width=20, anchor=NW, font=('Verdana 12'), bg=co1, fg=co4)
     l_restante.place(x=10, y=220)
+
+    # Gráfico --------------------------------
+
+def grafico():
+    # faça figura e atribua objetos de eixo
+    figura = plt.Figure(figsize=(7, 4), dpi=87)
+    ax = figura.add_subplot(111)
+
+    lista_valores = [56,78,45,92]
+    lista_categorias = ['Alimentacao', 'Transporte', 'Acomodacao','Entreterimento']
+
+   # only "explode" the 2nd slice (i.e. 'Hogs')
+
+    explode = []
+    for i in lista_categorias:
+        explode.append(0.05)
+
+    ax.pie(lista_valores, explode=explode, wedgeprops=dict(width=0.2), autopct='%1.1f%%', colors=colors,shadow=True, startangle=90)
+
+    ax.legend(lista_categorias, loc="center right", bbox_to_anchor=(1.55, 0.50))
+
+    # Frame para pie
+    frame_meio_pie = Frame(frame_direita,width=600, height=290,bg=co11, pady=0, relief="raised")
+    frame_meio_pie.place(x=-140, y=-25)
+    l_nome = Label(frame_direita, text="Para onde estão indo minhas despesas totais?", width=60, anchor=CENTER,padx=2, font=('Verdana 11 '), bg=co10, fg=co1)
+    l_nome.place(x=0, y=0)
+    
+    canva_categoria = FigureCanvasTkAgg(figura, frame_meio_pie)
+    canva_categoria.get_tk_widget().grid(row=0,column=0,padx=0)
     
 
 
 
 
-
+grafico()
 Totais()
 janela.mainloop()
 
