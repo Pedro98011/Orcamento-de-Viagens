@@ -132,6 +132,21 @@ def grafico():
     
     canva_categoria = FigureCanvasTkAgg(figura, frame_meio_pie)
     canva_categoria.get_tk_widget().grid(row=0,column=0,padx=0)
+
+# ---------------------- Criando frames para tabelas ----------------------------
+l_nome = Label(frameBaixo, text="Quais sao minhas despesas?", width=87, anchor=NW, padx=6, font=('Verdana 11'), bg=co10, fg=co1)
+l_nome.grid(row=0, column=0, columnspan=6, pady=0)
+
+frame_tabela = Frame(frameBaixo, width=300, height=250, bg=co1)
+frame_tabela.grid(row=1, column=0, pady=0)
+
+frame_operacoes = Frame(frameBaixo, width=220, height=250, bg=co1)
+frame_operacoes.grid(row=1, column=2, pady=2, padx=5)
+
+frame_configuracao = Frame(frameBaixo, width=220, height=250, bg=co1)
+frame_configuracao.grid(row=1, column=2, pady=2, padx=5)
+
+
     
 
 
