@@ -147,10 +147,44 @@ frame_configuracao = Frame(frameBaixo, width=220, height=250, bg=co1)
 frame_configuracao.grid(row=1, column=2, pady=2, padx=5)
 
 
+# Função para mostrar renda
+
+def mostrar_renda():
+    # Criando componente de interface gráfica
+    tabela_head = ['id','Tipo','Descrição','Total']
+    lista_itens = [['1','ddd', 'ddddd', '122'], ['2','ddd', 'ddddd', '122']]
+
+    global tree
+
+    tree = ttk.Treeview(frame_tabela, selectmode="extended", columns=tabela_head, show="headings")
+    # Vertical Scrollbar
+    vsb = ttk.Scrollbar(frame_tabela, orient="vertical", command=tree.yview)
+    # Horizontal Scrollbar
+    hsb = ttk.Scrollbar(frame_tabela, orient="horizontal", command=tree.xview)
+
+    tree.configure(yscrollcommand=vsb.set, xscrollcommand=hsb.set)
+
+    tree.grid(column=0, row=0, sticky='nsew')
+    vsb.grid(column=1, row=0, sticky='ns')
+    hsb.grid(column=0, row=1, sticky='ew')
+
+    hd=["nw","nw","center","e","e"]
+    h=[20,90,120,80,70]
+    n=0
+
+    for col in tabela_head:
+        tree.heading(col, text=col.title(), anchor=CENTER)
+        tree.column(col, width=h[n], anchor=hd[n])
+
+        n+=1
+    for item in lista_itens:
+        tree.insert('', 'end', values=item)
+    
+
     
 
 
-
+mostrar_renda()
 
 grafico()
 Totais()
